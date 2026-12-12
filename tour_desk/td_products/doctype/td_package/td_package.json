@@ -1,0 +1,361 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:code",
+ "creation": "2026-12-13 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "package_name",
+  "code",
+  "destination",
+  "category",
+  "cb_1",
+  "nights",
+  "days",
+  "min_pax",
+  "max_pax",
+  "published",
+  "cb_2",
+  "image",
+  "highlights",
+  "description_section",
+  "description",
+  "inclusions",
+  "cb_3",
+  "exclusions",
+  "itinerary_tab",
+  "itinerary",
+  "pricing_tab",
+  "currency",
+  "price_twin",
+  "single_supplement",
+  "triple_reduction",
+  "cb_4",
+  "child_price",
+  "child_no_bed_price",
+  "infant_price",
+  "cb_5",
+  "deposit_pct",
+  "group_size",
+  "group_discount_pct",
+  "cancellation_policy",
+  "seasons_section",
+  "seasons",
+  "costs_tab",
+  "components",
+  "cost_per_person",
+  "margin_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "package_name",
+   "fieldtype": "Data",
+   "label": "Package Name",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Short code, also used in the web address."
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Link",
+   "label": "Destination",
+   "options": "TD Destination",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Culture\nAdventure\nBeach\nFamily\nHoneymoon\nPilgrimage\nWildlife\nCity Break\nCruise\nBusiness",
+   "default": "Culture",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nights",
+   "fieldtype": "Int",
+   "label": "Nights",
+   "reqd": 1,
+   "default": "4"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Int",
+   "label": "Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "min_pax",
+   "fieldtype": "Int",
+   "label": "Guaranteed at (travellers)",
+   "default": "10"
+  },
+  {
+   "fieldname": "max_pax",
+   "fieldtype": "Int",
+   "label": "Seats per Departure",
+   "default": "24"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Show on the Website"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "fieldname": "highlights",
+   "fieldtype": "Small Text",
+   "label": "Highlights",
+   "description": "One per line."
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "inclusions",
+   "fieldtype": "Small Text",
+   "label": "Inclusions",
+   "description": "One per line."
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exclusions",
+   "fieldtype": "Small Text",
+   "label": "Exclusions",
+   "description": "One per line."
+  },
+  {
+   "fieldname": "itinerary_tab",
+   "fieldtype": "Tab Break",
+   "label": "Itinerary"
+  },
+  {
+   "fieldname": "itinerary",
+   "fieldtype": "Table",
+   "label": "Itinerary",
+   "options": "TD Itinerary Day"
+  },
+  {
+   "fieldname": "pricing_tab",
+   "fieldtype": "Tab Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "price_twin",
+   "fieldtype": "Currency",
+   "label": "Per Person Sharing (Twin)",
+   "options": "currency",
+   "reqd": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "single_supplement",
+   "fieldtype": "Currency",
+   "label": "Single Supplement",
+   "options": "currency"
+  },
+  {
+   "fieldname": "triple_reduction",
+   "fieldtype": "Currency",
+   "label": "Triple Reduction",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "child_price",
+   "fieldtype": "Currency",
+   "label": "Child (with Bed)",
+   "options": "currency"
+  },
+  {
+   "fieldname": "child_no_bed_price",
+   "fieldtype": "Currency",
+   "label": "Child (no Bed)",
+   "options": "currency"
+  },
+  {
+   "fieldname": "infant_price",
+   "fieldtype": "Currency",
+   "label": "Infant Price",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deposit_pct",
+   "fieldtype": "Percent",
+   "label": "Deposit %",
+   "description": "Empty: from settings."
+  },
+  {
+   "fieldname": "group_size",
+   "fieldtype": "Int",
+   "label": "Group Discount from (travellers)"
+  },
+  {
+   "fieldname": "group_discount_pct",
+   "fieldtype": "Percent",
+   "label": "Group Discount (%)"
+  },
+  {
+   "fieldname": "cancellation_policy",
+   "fieldtype": "Link",
+   "label": "Cancellation Policy",
+   "options": "TD Cancellation Policy"
+  },
+  {
+   "fieldname": "seasons_section",
+   "fieldtype": "Section Break",
+   "label": "Seasons"
+  },
+  {
+   "fieldname": "seasons",
+   "fieldtype": "Table",
+   "label": "Seasons",
+   "options": "TD Season Rate"
+  },
+  {
+   "fieldname": "costs_tab",
+   "fieldtype": "Tab Break",
+   "label": "Costs"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "TD Package Component"
+  },
+  {
+   "fieldname": "cost_per_person",
+   "fieldtype": "Currency",
+   "label": "Cost per Person (Twin)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Percent",
+   "label": "Margin at the Twin Price",
+   "read_only": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TD Products",
+ "name": "TD Package",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "TD Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "TD Operations",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "TD Sales",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "TD Accounts",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "package_name,destination",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "package_name",
+ "track_changes": 1
+}

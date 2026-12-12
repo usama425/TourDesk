@@ -1,0 +1,96 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="td-web">
+	<p><a href="/tours">&larr; {{ _("All tours") }}</a></p>
+	{% if doc.image %}<div class="td-hero"><img src="{{ doc.image }}" alt="{{ doc.package_name }}"></div>{% endif %}
+	<h1 style="font-size: 28px; margin-bottom: 4px;">{{ doc.package_name }}</h1>
+	<p class="td-muted">{{ doc.destination }} · {{ _(doc.category) }} · {{ _("{0} days, {1} nights").format(doc.days, doc.nights) }}</p>
+	<div class="row">
+		<div class="col-md-7">
+			{% if highlights %}<ul>{% for h in highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+			{% if doc.description %}<div>{{ doc.description }}</div>{% endif %}
+			{% if itinerary %}
+			<h3 style="font-size: 20px; margin-top: 22px;">{{ _("Itinerary") }}</h3>
+			{% for d in itinerary %}
+			<div class="td-day">
+				<h4>{{ _("Day {0}").format(d.day) }}: {{ d.title }}</h4>
+				{% if d.description %}<div>{{ d.description }}</div>{% endif %}
+				<div class="td-muted">{{ _(d.meals) if d.meals else "" }}{{ " · " if d.meals and d.overnight else "" }}{{ d.overnight or "" }}</div>
+			</div>
+			{% endfor %}
+			{% endif %}
+			<div class="row" style="margin-top: 18px;">
+				{% if inclusions %}<div class="col-sm-6"><h4 style="font-size: 16px;">{{ _("Included") }}</h4><ul>{% for x in inclusions %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+				{% if exclusions %}<div class="col-sm-6"><h4 style="font-size: 16px;">{{ _("Not included") }}</h4><ul>{% for x in exclusions %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+			</div>
+		</div>
+		<div class="col-md-5">
+			<div class="td-box">
+				<div class="td-price">{{ _("from {0}").format(frappe.format_value(doc.price_twin, {"fieldtype": "Currency"}, currency=doc.currency)) }}</div>
+				<div class="td-muted">{{ _("per person sharing a twin room") }}</div>
+				{% if departures %}
+				<table class="td-deps" style="margin-top: 10px;">
+					{% for d in departures %}
+					<tr>
+						<td>{{ frappe.format_value(d.departure_date, {"fieldtype": "Date"}) }}</td>
+						<td class="td-muted">{% if d.status == "Full" %}{{ _("Full") }}{% elif d.status == "Guaranteed" %}{{ _("Guaranteed") }}{% else %}{{ _("{0} seats").format(d.seats_available) }}{% endif %}{% if d.early_bird_pct and d.early_bird_deadline %} · {{ _("{0}% off until {1}").format(d.early_bird_pct, frappe.format_value(d.early_bird_deadline, {"fieldtype": "Date"})) }}{% endif %}</td>
+					</tr>
+					{% endfor %}
+				</table>
+				{% else %}<p class="td-muted">{{ _("No departures scheduled yet. Contact us for private dates.") }}</p>{% endif %}
+			</div>
+			{% if online and departures %}
+			<form class="td-box" id="td-book">
+				<h4 style="font-size: 17px;">{{ _("Book this tour") }}</h4>
+				<label>{{ _("Departure") }}</label>
+				<select name="departure" class="form-control" required>
+					{% for d in departures %}{% if d.status != "Full" %}<option value="{{ d.name }}">{{ frappe.format_value(d.departure_date, {"fieldtype": "Date"}) }}</option>{% endif %}{% endfor %}
+				</select>
+				<div class="row" style="margin-top: 8px;">
+					<div class="col-6"><label>{{ _("Adults sharing") }}</label><input name="adults_twin" type="number" min="0" value="2" class="form-control"></div>
+					<div class="col-6"><label>{{ _("Adults alone") }}</label><input name="adults_single" type="number" min="0" value="0" class="form-control"></div>
+					<div class="col-6"><label>{{ _("Children") }}</label><input name="children" type="number" min="0" value="0" class="form-control"></div>
+					<div class="col-6"><label>{{ _("Infants") }}</label><input name="infants" type="number" min="0" value="0" class="form-control"></div>
+				</div>
+				<label style="margin-top: 8px;">{{ _("Promo code") }}</label><input name="promo_code" class="form-control">
+				<div id="td-quote" class="td-total" style="margin: 12px 0;"></div>
+				<label>{{ _("Your name") }}</label><input name="customer_name" class="form-control" required>
+				<label>{{ _("Email") }}</label><input name="email" type="email" class="form-control" required>
+				<label>{{ _("Phone") }}</label><input name="phone" class="form-control">
+				<label>{{ _("Special requests") }}</label><textarea name="special_requests" class="form-control" rows="2"></textarea>
+				<button class="btn btn-primary btn-block" type="submit" style="margin-top: 12px; width: 100%;">{{ _("Hold my seats") }}</button>
+				<p class="td-muted" style="margin-top: 8px;">{{ _("We hold your seats and email you how to pay the deposit.") }}</p>
+			</form>
+			{% endif %}
+		</div>
+	</div>
+	{% if terms %}<details style="margin-top: 20px;"><summary>{{ _("Booking terms") }}</summary><div>{{ terms }}</div></details>{% endif %}
+</div>
+<script>
+frappe.ready(() => {
+	const form = document.getElementById("td-book");
+	if (!form) return;
+	const data = () => Object.fromEntries(new FormData(form).entries());
+	const money = (v, c) => (window.format_currency ? format_currency(v, c) : `${c} ${Number(v).toFixed(2)}`);
+	const quote = () => {
+		const d = data();
+		frappe.call({ method: "tour_desk.api.quote", args: { departure: d.departure, adults_twin: d.adults_twin, adults_single: d.adults_single, children: d.children, infants: d.infants, promo_code: d.promo_code }, callback: (r) => {
+			const q = r.message || {};
+			const box = document.getElementById("td-quote");
+			if (q.error) { box.textContent = q.error; return; }
+			const off = (q.early_bird || 0) + (q.group_discount || 0) + (q.promo_discount || 0);
+			box.innerHTML = `${__("Total")}: ${money(q.total, q.currency)}` + (off ? ` <span class="td-muted">(${__("you save {0}", [money(off, q.currency)])})</span>` : "");
+		} });
+	};
+	form.addEventListener("change", quote);
+	quote();
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		frappe.call({ method: "tour_desk.api.book_online", args: data(), btn: form.querySelector("button"), callback: (r) => { if (r.message && r.message.link) window.location.href = r.message.link; } });
+	});
+});
+</script>
+{% endblock %}
