@@ -1,0 +1,47 @@
+{
+ "app": "tour_desk",
+ "creation": "2026-12-13 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "tour_desk",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "calendar-days",
+   "link_to": "TD Products",
+   "title": "Products"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "ticket",
+   "link_to": "TD Bookings",
+   "title": "Bookings"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "wallet",
+   "link_to": "TD Finance",
+   "title": "Finance"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "TD Setup",
+   "title": "Setup"
+  }
+ ]
+}
