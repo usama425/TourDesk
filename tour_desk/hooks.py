@@ -37,3 +37,5 @@ scheduler_events = {
 	"hourly": ["tour_desk.tasks.hourly"],
 	"daily": ["tour_desk.tasks.daily"],
 }
+
+jinja = {"methods": ["tour_desk.utils.printing.td_rooming", "tour_desk.utils.printing.td_package"]}
