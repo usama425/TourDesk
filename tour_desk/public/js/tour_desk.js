@@ -1,7 +1,7 @@
 frappe.provide("tour_desk");
 
 // where the desk lives: /desk from Frappe v16, /app before
-tour_desk.desk = "/desk";
+tour_desk.desk = "/app";
 
 tour_desk.COLORS = {
 	Quotation: "gray",

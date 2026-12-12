@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "tour_desk",
 		"logo": "/assets/tour_desk/images/tourdesk-logo.svg",
 		"title": "TourDesk",
-		"route": "/desk/tourdesk",
+		"route": "/app/tourdesk",
 		"has_permission": "tour_desk.utils.roles.has_app_permission",
 	}
 ]
