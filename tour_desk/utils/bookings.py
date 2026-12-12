@@ -46,7 +46,10 @@ def promo(doc, pax: int) -> dict | None:
 
 
 def booked_on(doc):
-	return getdate(doc.creation) if doc.get("creation") else today()
+	"""The day the booking was made: early-bird offers and the payment schedule count from it."""
+	if doc.get("__islocal") or not doc.get("creation"):
+		return today()
+	return getdate(doc.creation)
 
 
 def validate(doc) -> None:
