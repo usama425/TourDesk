@@ -1,0 +1,18 @@
+/* TourDesk public pages */
+.td-web { max-width: 1040px; margin: 24px auto; }
+.td-web .td-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.td-web .td-card { border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.td-web .td-card:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, .08); text-decoration: none; }
+.td-web .td-card img { width: 100%; height: 160px; object-fit: cover; background: #fed7aa; }
+.td-web .td-card .td-body { padding: 14px 16px; flex: 1; }
+.td-web .td-price { font-size: 18px; font-weight: 700; color: #c2410c; }
+.td-web .td-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #ffedd5; color: #9a3412; margin-right: 4px; }
+.td-web .td-hero { border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
+.td-web .td-hero img { width: 100%; max-height: 340px; object-fit: cover; }
+.td-web .td-day { border-left: 3px solid #fdba74; padding: 4px 0 12px 16px; margin-left: 6px; }
+.td-web .td-day h4 { font-size: 15px; margin: 0 0 4px; }
+.td-web table.td-deps { width: 100%; border-collapse: collapse; }
+.td-web table.td-deps td, .td-web table.td-deps th { padding: 8px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.td-web .td-box { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 18px; margin: 16px 0; background: #fff; }
+.td-web .td-muted { color: #6b7280; font-size: 13px; }
+.td-web .td-total { font-size: 20px; font-weight: 700; }

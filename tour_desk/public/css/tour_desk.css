@@ -1,0 +1,41 @@
+/* TourDesk desk styles */
+.td-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.td-kpi { display: block; padding: 14px 16px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); text-decoration: none !important; }
+a.td-kpi[href]:hover { border-color: var(--primary); }
+.td-kpi-value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.td-kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.td-kpi.green .td-kpi-value { color: var(--green-600); }
+.td-kpi.orange .td-kpi-value { color: var(--orange-600); }
+.td-kpi.red .td-kpi-value { color: var(--red-600); }
+.td-kpi.blue .td-kpi-value { color: var(--blue-600); }
+.td-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.td-panel h5 { margin: 0 0 10px; font-weight: 600; }
+.td-table { width: 100%; font-size: 12.5px; }
+.td-table th { color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+.td-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.td-table .num { text-align: right; white-space: nowrap; }
+.td-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.td-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .td-grid-2, .td-grid-3 { grid-template-columns: 1fr; } }
+.td-muted { color: var(--text-muted); }
+.td-empty { color: var(--text-muted); padding: 18px; text-align: center; }
+.td-pass { color: var(--green-600); font-weight: 600; }
+.td-fail { color: var(--red-600); font-weight: 600; }
+.td-plan td { padding: 3px 10px 3px 0; }
+.td-plan th { padding: 3px 10px 3px 0; color: var(--text-muted); font-weight: 500; }
+.td-progress { height: 8px; border-radius: 4px; background: var(--subtle-fg); overflow: hidden; }
+.td-progress > div { height: 100%; background: var(--primary); }
+.td-progress.green > div { background: var(--green-500); }
+.td-progress.orange > div { background: var(--orange-500); }
+.td-progress.red > div { background: var(--red-500); }
+/* departure board */
+.td-board { overflow-x: auto; }
+.td-board table { border-collapse: collapse; min-width: 100%; }
+.td-board th, .td-board td { border: 1px solid var(--border-color); padding: 6px 8px; font-size: 12px; vertical-align: top; }
+.td-board th { background: var(--subtle-fg); position: sticky; top: 0; }
+.td-dep { display: block; border-radius: 6px; padding: 4px 6px; margin-bottom: 4px; background: var(--subtle-accent); cursor: pointer; color: var(--text-color); text-decoration: none; }
+.td-dep:hover { text-decoration: none; background: var(--fg-hover-color); }
+.td-seats { height: 5px; border-radius: 3px; background: var(--gray-200); margin-top: 3px; overflow: hidden; }
+.td-seats > div { height: 100%; background: #ea580c; }
+.td-dep.guaranteed .td-seats > div { background: var(--green-500); }
+.td-dep.full .td-seats > div { background: var(--purple-500); }
