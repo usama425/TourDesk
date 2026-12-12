@@ -1,0 +1,40 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="td-web">
+	<h1 style="font-size: 28px;">{{ _("Our Tours") }}</h1>
+	<p class="td-muted">{{ brand }}</p>
+	<form method="GET" action="/tours" style="display: flex; gap: 8px; margin: 14px 0 20px;">
+		<select name="destination" class="form-control" style="max-width: 240px;">
+			<option value="">{{ _("All destinations") }}</option>
+			{% for d in destinations %}<option value="{{ d }}" {{ "selected" if d == destination else "" }}>{{ d }}</option>{% endfor %}
+		</select>
+		<select name="category" class="form-control" style="max-width: 200px;">
+			<option value="">{{ _("All kinds") }}</option>
+			{% for c in categories %}<option value="{{ c }}" {{ "selected" if c == category else "" }}>{{ _(c) }}</option>{% endfor %}
+		</select>
+		<button class="btn btn-primary" type="submit">{{ _("Show") }}</button>
+	</form>
+	{% if packages %}
+	<div class="td-cards">
+		{% for p in packages %}
+		<a class="td-card" href="/tours/{{ p.name }}">
+			{% if p.image %}<img src="{{ p.image }}" alt="{{ p.package_name }}">{% else %}<img alt="">{% endif %}
+			<div class="td-body">
+				<div><span class="td-tag">{{ _(p.category) }}</span><span class="td-tag">{{ _("{0} days").format(p.days) }}</span></div>
+				<h3 style="font-size: 17px; margin: 8px 0 4px;">{{ p.package_name }}</h3>
+				<div class="td-muted">{{ p.destination }}</div>
+				{% if p.highlight_list %}<ul style="padding-left: 18px; margin: 8px 0; font-size: 13px;">{% for h in p.highlight_list %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+				<div class="td-price">{{ _("from {0}").format(frappe.format_value(p.price_twin, {"fieldtype": "Currency"}, currency=p.currency)) }}</div>
+				<div class="td-muted">{{ _("per person sharing") }}{% if p.next_departure %} · {{ _("next {0}").format(frappe.format_value(p.next_departure, {"fieldtype": "Date"})) }}{% endif %}</div>
+			</div>
+		</a>
+		{% endfor %}
+	</div>
+	{% else %}
+	<p class="td-muted">{{ _("No tours match. Try another destination.") }}</p>
+	{% endif %}
+</div>
+{% endblock %}

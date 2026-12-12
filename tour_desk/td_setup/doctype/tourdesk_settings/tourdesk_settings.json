@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "company_name",
+  "currency",
+  "cb_1",
+  "email_confirmations",
+  "booking_section",
+  "default_deposit_pct",
+  "balance_days",
+  "hold_hours",
+  "cb_2",
+  "default_policy",
+  "overbook_seats",
+  "travellers_section",
+  "child_age",
+  "infant_age",
+  "cb_3",
+  "passport_months",
+  "web_tab",
+  "online_booking",
+  "payment_instructions",
+  "terms"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "default": "TourDesk",
+   "description": "Shown on the website, documents and emails."
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email_confirmations",
+   "fieldtype": "Check",
+   "label": "Email Customers about Their Bookings",
+   "default": "1"
+  },
+  {
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Bookings"
+  },
+  {
+   "fieldname": "default_deposit_pct",
+   "fieldtype": "Percent",
+   "label": "Deposit (%)",
+   "default": "25"
+  },
+  {
+   "fieldname": "balance_days",
+   "fieldtype": "Int",
+   "label": "Balance Due (days before departure)",
+   "default": "45"
+  },
+  {
+   "fieldname": "hold_hours",
+   "fieldtype": "Int",
+   "label": "Hold Seats for (hours)",
+   "default": "48"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_policy",
+   "fieldtype": "Link",
+   "label": "Cancellation Policy",
+   "options": "TD Cancellation Policy"
+  },
+  {
+   "fieldname": "overbook_seats",
+   "fieldtype": "Int",
+   "label": "Allow Overbooking by (seats)"
+  },
+  {
+   "fieldname": "travellers_section",
+   "fieldtype": "Section Break",
+   "label": "Travellers"
+  },
+  {
+   "fieldname": "child_age",
+   "fieldtype": "Int",
+   "label": "Children Are under (years)",
+   "default": "12"
+  },
+  {
+   "fieldname": "infant_age",
+   "fieldtype": "Int",
+   "label": "Infants Are under (years)",
+   "default": "2"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "passport_months",
+   "fieldtype": "Int",
+   "label": "Passports Valid for (months after return)",
+   "default": "6"
+  },
+  {
+   "fieldname": "web_tab",
+   "fieldtype": "Tab Break",
+   "label": "Website"
+  },
+  {
+   "fieldname": "online_booking",
+   "fieldtype": "Check",
+   "label": "Take Bookings on the Website",
+   "default": "1",
+   "description": "Online bookings hold seats; staff confirm them when the deposit arrives."
+  },
+  {
+   "fieldname": "payment_instructions",
+   "fieldtype": "Small Text",
+   "label": "Payment Instructions",
+   "description": "Bank details or how to pay, shown on the manage-my-trip page and in emails."
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Text Editor",
+   "label": "Booking Terms"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TD Setup",
+ "name": "TourDesk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "TD Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "TD Sales",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "TD Operations",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "TD Accounts",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

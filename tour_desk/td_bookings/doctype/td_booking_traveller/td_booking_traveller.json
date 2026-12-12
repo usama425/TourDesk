@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-13 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "traveller",
+  "full_name",
+  "traveller_type",
+  "room",
+  "date_of_birth",
+  "passport_number",
+  "passport_expiry",
+  "passport_ok",
+  "fare"
+ ],
+ "fields": [
+  {
+   "fieldname": "traveller",
+   "fieldtype": "Link",
+   "label": "Traveller",
+   "options": "TD Traveller",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "traveller_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Adult\nChild\nInfant",
+   "default": "Adult",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "room",
+   "fieldtype": "Select",
+   "label": "Room",
+   "options": "Twin\nSingle\nTriple\nNo Bed",
+   "default": "Twin",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date Of Birth"
+  },
+  {
+   "fieldname": "passport_number",
+   "fieldtype": "Data",
+   "label": "Passport",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "passport_expiry",
+   "fieldtype": "Date",
+   "label": "Passport Expiry"
+  },
+  {
+   "fieldname": "passport_ok",
+   "fieldtype": "Check",
+   "label": "Passport OK",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "fare",
+   "fieldtype": "Currency",
+   "label": "Fare",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TD Bookings",
+ "name": "TD Booking Traveller",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

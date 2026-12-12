@@ -1,0 +1,73 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="td-web" style="max-width: 820px;">
+	{% if not doc %}
+	<h1 style="font-size: 24px;">{{ _("Link not valid") }}</h1>
+	<p class="td-muted">{{ _("This link has expired or is not right. Each new email from us carries a fresh link.") }}</p>
+	{% else %}
+	<p class="td-muted">{{ brand }}</p>
+	<h1 style="font-size: 26px; margin-bottom: 4px;">{{ package.package_name }}</h1>
+	<p>{{ frappe.format_value(doc.departure_date, {"fieldtype": "Date"}) }} &ndash; {{ frappe.format_value(doc.return_date, {"fieldtype": "Date"}) }} · <b>{{ _(doc.status) }}</b> · {{ doc.name }}</p>
+	<div class="td-box">
+		<div class="row">
+			<div class="col-sm-4"><div class="td-muted">{{ _("Total") }}</div><div class="td-total">{{ frappe.format_value(doc.total, {"fieldtype": "Currency"}, currency=doc.currency) }}</div></div>
+			<div class="col-sm-4"><div class="td-muted">{{ _("Paid") }}</div><div class="td-total">{{ frappe.format_value(doc.paid_amount, {"fieldtype": "Currency"}, currency=doc.currency) }}</div></div>
+			<div class="col-sm-4"><div class="td-muted">{{ _("To pay") }}</div><div class="td-total">{{ frappe.format_value(doc.outstanding, {"fieldtype": "Currency"}, currency=doc.currency) }}</div>
+				{% if doc.outstanding and doc.balance_due and doc.status != "Cancelled" %}<div class="td-muted">{{ _("by {0}").format(frappe.format_value(doc.balance_due, {"fieldtype": "Date"})) }}</div>{% endif %}</div>
+		</div>
+		{% if doc.status == "On Hold" and doc.hold_until %}<p style="margin-top: 10px;">{{ _("Seats held until {0}. A deposit of {1} confirms the booking.").format(frappe.format_value(doc.hold_until, {"fieldtype": "Datetime"}), frappe.format_value(doc.deposit_amount, {"fieldtype": "Currency"}, currency=doc.currency)) }}</p>{% endif %}
+		{% if instructions %}<p style="white-space: pre-line; background: #fff7ed; padding: 10px 12px; border-radius: 6px; margin-top: 10px;">{{ instructions }}</p>{% endif %}
+		{% if payments %}<table class="td-deps" style="margin-top: 10px;">{% for p in payments %}<tr><td>{{ frappe.format_value(p.payment_date, {"fieldtype": "Date"}) }}</td><td>{{ _(p.payment_type) }}</td><td style="text-align: right;">{{ frappe.format_value(p.amount, {"fieldtype": "Currency"}, currency=doc.currency) }}</td></tr>{% endfor %}</table>{% endif %}
+	</div>
+	<form class="td-box" id="td-travellers">
+		<h3 style="font-size: 18px;">{{ _("Travellers") }}</h3>
+		<p class="td-muted">{{ _("Names as in the passport. We need passport details for every traveller before departure.") }}</p>
+		{% for t in doc.travellers %}
+		<div class="row" style="margin-bottom: 8px;" data-row="{{ t.name }}">
+			<div class="col-sm-4"><label class="td-muted">{{ _(t.traveller_type) }} · {{ _(t.room) }}</label><input class="form-control" data-f="full_name" value="{{ (t.full_name or '') | e }}" {{ "" if editable else "disabled" }}></div>
+			<div class="col-sm-2"><label class="td-muted">{{ _("Born") }}</label><input type="date" class="form-control" data-f="date_of_birth" value="{{ t.date_of_birth or '' }}" {{ "" if editable else "disabled" }}></div>
+			<div class="col-sm-3"><label class="td-muted">{{ _("Passport") }}</label><input class="form-control" data-f="passport_number" value="{{ (t.passport_number or '') | e }}" {{ "" if editable else "disabled" }}></div>
+			<div class="col-sm-3"><label class="td-muted">{{ _("Expires") }}{% if t.passport_number and not t.passport_ok %} <span style="color: #b91c1c;">{{ _("too soon") }}</span>{% endif %}</label><input type="date" class="form-control" data-f="passport_expiry" value="{{ t.passport_expiry or '' }}" {{ "" if editable else "disabled" }}></div>
+		</div>
+		{% endfor %}
+		{% if editable %}<button class="btn btn-primary" type="submit">{{ _("Save travellers") }}</button>{% endif %}
+	</form>
+	{% if itinerary %}
+	<div class="td-box">
+		<h3 style="font-size: 18px;">{{ _("Your itinerary") }}</h3>
+		{% for d in itinerary %}<div class="td-day"><h4>{{ _("Day {0}").format(d.day) }}: {{ d.title }}</h4><div class="td-muted">{{ d.description or "" }}</div></div>{% endfor %}
+	</div>
+	{% endif %}
+	{% if editable %}
+	<p><a href="#" id="td-cancel" class="td-muted">{{ _("I need to cancel this booking") }}</a></p>
+	{% endif %}
+	{% endif %}
+</div>
+{% if doc %}
+<script>
+frappe.ready(() => {
+	const token = {{ token | tojson }};
+	const form = document.getElementById("td-travellers");
+	form && form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const rows = [...form.querySelectorAll("[data-row]")].map((el) => {
+			const r = { name: el.dataset.row };
+			el.querySelectorAll("[data-f]").forEach((i) => (r[i.dataset.f] = i.value));
+			return r;
+		});
+		frappe.call({ method: "tour_desk.api.trip_travellers", args: { token, travellers: JSON.stringify(rows) }, btn: form.querySelector("button"), callback: () => { frappe.msgprint(__("Saved. Thank you!")); setTimeout(() => location.reload(), 900); } });
+	});
+	const cancel = document.getElementById("td-cancel");
+	cancel && cancel.addEventListener("click", (e) => {
+		e.preventDefault();
+		const reason = prompt(__("Tell us why you need to cancel. We will reply with the charges under our policy."));
+		if (reason === null) return;
+		frappe.call({ method: "tour_desk.api.trip_cancel_request", args: { token, reason }, callback: () => frappe.msgprint(__("We have your request and will be in touch.")) });
+	});
+});
+</script>
+{% endif %}
+{% endblock %}

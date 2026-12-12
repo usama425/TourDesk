@@ -1,0 +1,16 @@
+{% extends "templates/emails/tour_desk_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ heading }}</h2>
+<p>{{ _("Hello {0},").format(doc.customer_name | e) }}</p>
+<p>{{ intro }}</p>
+<table style="border-collapse: collapse; margin: 12px 0;">
+	<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Booking") }}</td><td><b>{{ doc.name }}</b></td></tr>
+	<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Tour") }}</td><td>{{ package_name }}</td></tr>
+	<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Dates") }}</td><td>{{ frappe.format_value(doc.departure_date, {"fieldtype": "Date"}) }} &ndash; {{ frappe.format_value(doc.return_date, {"fieldtype": "Date"}) }}</td></tr>
+	<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Travellers") }}</td><td>{{ doc.travellers | length }}</td></tr>
+	<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Total") }}</td><td>{{ frappe.format_value(doc.total, {"fieldtype": "Currency"}, currency=doc.currency) }}</td></tr>
+	{% if doc.outstanding %}<tr><td style="padding: 3px 16px 3px 0; color: #6b7280;">{{ _("Still to pay") }}</td><td><b>{{ frappe.format_value(doc.outstanding, {"fieldtype": "Currency"}, currency=doc.currency) }}</b>{% if doc.balance_due %} {{ _("by {0}").format(frappe.format_value(doc.balance_due, {"fieldtype": "Date"})) }}{% endif %}</td></tr>{% else %}{{ "" }}{% endif %}
+</table>
+{% if instructions %}<p style="white-space: pre-line; background: #fff7ed; padding: 10px 12px; border-radius: 6px;">{{ instructions }}</p>{% else %}{{ "" }}{% endif %}
+{% if link %}{% with url=link, button=_("Manage My Trip") %}{% include "templates/emails/tour_desk_button.html" %}{% endwith %}{% else %}{{ "" }}{% endif %}
+{% endblock %}
