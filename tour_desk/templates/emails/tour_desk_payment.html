@@ -1,0 +1,6 @@
+{% extends "templates/emails/tour_desk_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Thank you for your payment") }}</h2>
+<p>{{ _("We received {0} for booking {1} on {2}.").format(frappe.format_value(doc.amount, {"fieldtype": "Currency"}, currency=doc.currency), booking.name, frappe.format_value(doc.payment_date, {"fieldtype": "Date"})) }}</p>
+{% if booking.outstanding %}<p>{{ _("{0} is still to pay by {1}.").format(frappe.format_value(booking.outstanding, {"fieldtype": "Currency"}, currency=booking.currency), frappe.format_value(booking.balance_due, {"fieldtype": "Date"})) }}</p>{% else %}<p>{{ _("Your trip is now fully paid.") }}</p>{% endif %}
+{% endblock %}

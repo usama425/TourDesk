@@ -26,3 +26,14 @@ after_install = "tour_desk.install.after_install"
 after_migrate = "tour_desk.install.after_migrate"
 before_uninstall = "tour_desk.install.before_uninstall"
 before_tests = "tour_desk.install.before_tests"
+
+# The tour catalogue and the customer's manage-my-trip page (reached through a link with a token)
+website_route_rules = [
+	{"from_route": "/tours/<code>", "to_route": "tour"},
+	{"from_route": "/my-trip/<token>", "to_route": "my-trip"},
+]
+
+scheduler_events = {
+	"hourly": ["tour_desk.tasks.hourly"],
+	"daily": ["tour_desk.tasks.daily"],
+}
