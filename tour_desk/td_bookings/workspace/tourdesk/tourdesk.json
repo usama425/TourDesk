@@ -1,0 +1,382 @@
+{
+ "charts": [
+  {
+   "chart_name": "TD Bookings per Week",
+   "label": "Bookings per Week"
+  },
+  {
+   "chart_name": "TD Revenue Booked",
+   "label": "Revenue Booked"
+  },
+  {
+   "chart_name": "TD Bookings by Package",
+   "label": "Bookings by Package"
+  },
+  {
+   "chart_name": "TD Enquiries by Source",
+   "label": "Enquiries by Source"
+  }
+ ],
+ "content": "[{\"id\": \"tdw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"tdw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Bookings This Month\", \"col\": 4}}, {\"id\": \"tdw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Seats on Hold\", \"col\": 4}}, {\"id\": \"tdw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Open Enquiries\", \"col\": 4}}, {\"id\": \"tdw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Overdue Balances\", \"col\": 4}}, {\"id\": \"tdw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Departures Next 30 Days\", \"col\": 4}}, {\"id\": \"tdw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"TD Departures Not Guaranteed\", \"col\": 4}}, {\"id\": \"tdw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"tdw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Departure Board\", \"col\": 3}}, {\"id\": \"tdw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bookings\", \"col\": 3}}, {\"id\": \"tdw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Enquiries\", \"col\": 3}}, {\"id\": \"tdw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Packages\", \"col\": 3}}, {\"id\": \"tdw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Departures\", \"col\": 3}}, {\"id\": \"tdw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payments\", \"col\": 3}}, {\"id\": \"tdw0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"tdw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"TD Bookings per Week\", \"col\": 6}}, {\"id\": \"tdw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"TD Revenue Booked\", \"col\": 6}}, {\"id\": \"tdw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"TD Bookings by Package\", \"col\": 6}}, {\"id\": \"tdw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"TD Enquiries by Source\", \"col\": 6}}, {\"id\": \"tdw0000019\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"tdw0000020\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports and Masters</b></span>\", \"col\": 12}}, {\"id\": \"tdw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Sales\", \"col\": 4}}, {\"id\": \"tdw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Products\", \"col\": 4}}, {\"id\": \"tdw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Finance\", \"col\": 4}}, {\"id\": \"tdw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"tdw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-13 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "website",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "TourDesk",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Enquiry",
+   "link_count": 0,
+   "link_to": "TD Enquiry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Booking",
+   "link_count": 0,
+   "link_to": "TD Booking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Traveller",
+   "link_count": 0,
+   "link_to": "TD Traveller",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Promo Code",
+   "link_count": 0,
+   "link_to": "TD Promo Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Agent",
+   "link_count": 0,
+   "link_to": "TD Agent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Products",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Departure Board",
+   "link_count": 0,
+   "link_to": "td-departure-board",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Package",
+   "link_count": 0,
+   "link_to": "TD Package",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Departure",
+   "link_count": 0,
+   "link_to": "TD Departure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Destination",
+   "link_count": 0,
+   "link_to": "TD Destination",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier",
+   "link_count": 0,
+   "link_to": "TD Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Finance",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment",
+   "link_count": 0,
+   "link_to": "TD Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cancellation Policy",
+   "link_count": 0,
+   "link_to": "TD Cancellation Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "TourDesk Settings",
+   "link_count": 0,
+   "link_to": "TourDesk Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Booking Register",
+   "link_count": 0,
+   "link_to": "TD Booking Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales by Package",
+   "link_count": 0,
+   "link_to": "TD Sales by Package",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Departure Load",
+   "link_count": 0,
+   "link_to": "TD Departure Load",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Passport Check",
+   "link_count": 0,
+   "link_to": "TD Passport Check",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Departure Profitability",
+   "link_count": 0,
+   "link_to": "TD Departure Profitability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Outstanding Balances",
+   "link_count": 0,
+   "link_to": "TD Outstanding Balances",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agent Commission",
+   "link_count": 0,
+   "link_to": "TD Agent Commission",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TD Bookings",
+ "name": "TourDesk",
+ "number_cards": [
+  {
+   "label": "Bookings This Month",
+   "number_card_name": "TD Bookings This Month"
+  },
+  {
+   "label": "Seats on Hold",
+   "number_card_name": "TD Seats on Hold"
+  },
+  {
+   "label": "Open Enquiries",
+   "number_card_name": "TD Open Enquiries"
+  },
+  {
+   "label": "Overdue Balances",
+   "number_card_name": "TD Overdue Balances"
+  },
+  {
+   "label": "Departures Next 30 Days",
+   "number_card_name": "TD Departures Next 30 Days"
+  },
+  {
+   "label": "Departures Not Guaranteed",
+   "number_card_name": "TD Departures Not Guaranteed"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "TD Manager"
+  },
+  {
+   "role": "TD Sales"
+  },
+  {
+   "role": "TD Operations"
+  },
+  {
+   "role": "TD Accounts"
+  }
+ ],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Departure Board",
+   "link_to": "td-departure-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Bookings",
+   "link_to": "TD Booking",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Enquiries",
+   "link_to": "TD Enquiry",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Packages",
+   "link_to": "TD Package",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Departures",
+   "link_to": "TD Departure",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Payments",
+   "link_to": "TD Payment",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "TourDesk"
+}
