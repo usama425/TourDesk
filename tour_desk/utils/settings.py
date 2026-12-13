@@ -72,7 +72,9 @@ def form_url(doctype: str, name: str, full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("tourdesk-settings"), _("TourDesk Settings"))
+	url = desk_url("tourdesk-settings")
+	label = _("TourDesk Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def brand_name() -> str:
